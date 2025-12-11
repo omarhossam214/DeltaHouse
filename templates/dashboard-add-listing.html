@@ -1,0 +1,888 @@
+{%extends 'signinbase.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- header-search-wrapper -->
+<div class="header-search-wrapper novis_search">
+    <div class="header-serach-menu">
+        <div class="custom-switcher fl-wrap">
+            <div class="fieldset fl-wrap">
+                <input type="radio" name="duration-1" id="buy_sw" class="tariff-toggle" checked="">
+                <label for="buy_sw">Buy</label>
+                <input type="radio" name="duration-1" class="tariff-toggle" id="rent_sw">
+                <label for="rent_sw" class="lss_lb">Rent</label>
+                <span class="switch color-bg"></span>
+            </div>
+        </div>
+    </div>
+    <div class="custom-form">
+        <form method="post" name="registerform">
+            <label>Keywords </label>
+            <input type="text" placeholder="Address , Street , State..." value="">
+            <label>Categories</label>
+            <select data-placeholder="Categories" class="chosen-select on-radius no-search-select">
+                <option>All Categories</option>
+                <option>House</option>
+                <option>Apartment</option>
+                <option>Hotel</option>
+                <option>Villa</option>
+                <option>Office</option>
+            </select>
+            <label style="margin-top:10px;">Price Range</label>
+            <div class="price-rage-item fl-wrap">
+                <input type="text" class="price-range" data-min="100" data-max="100000" name="price-range1"
+                    data-step="1" value="1" data-prefix="$">
+            </div>
+            <button onclick="location.href='listing.html'" type="button" class="btn float-btn color-bg"><i
+                    class="fal fa-search"></i> Search</button>
+        </form>
+    </div>
+</div>
+<!-- header-search-wrapper end  -->
+<!-- wishlist-wrap-->
+<div class="header-modal novis_wishlist tabs-act">
+    <ul class="tabs-menu fl-wrap no-list-style">
+        <li class="current"><a href="#tab-wish"> Wishlist <span>- 3</span></a></li>
+        <li><a href="#tab-compare"> Compare <span>- 2</span></a></li>
+    </ul>
+    <!--tabs -->
+    <div class="tabs-container">
+        <div class="tab">
+            <!--tab -->
+            <div id="tab-wish" class="tab-content first-tab">
+                <!-- header-modal-container-->
+                <div class="header-modal-container scrollbar-inner fl-wrap" data-simplebar="">
+                    <!--widget-posts-->
+                    <div class="widget-posts  fl-wrap">
+                        <ul class="no-list-style">
+                            <li>
+                                <div class="widget-posts-img"><a href="listing-single.html"><img
+                                            src="{% static 'images/all/small/1.jpg' %}" alt=""></a>
+                                </div>
+                                <div class="widget-posts-descr">
+                                    <h4><a href="listing-single.html">Affordable Urban Room</a></h4>
+                                    <div class="geodir-category-location fl-wrap"><a href="#"><i
+                                                class="fas fa-map-marker-alt"></i> 40 Journal Square , NJ, USA</a></div>
+                                    <div class="widget-posts-descr-price"><span>Price: </span> $ 1500 / per month</div>
+                                    <div class="clear-wishlist"><i class="fal fa-trash-alt"></i></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="widget-posts-img"><a href="listing-single.html"><img
+                                            src="{% static 'images/all/small/2.jpg' %}" alt=""></a>
+                                </div>
+                                <div class="widget-posts-descr">
+                                    <h4><a href="listing-single.html">Family House</a></h4>
+                                    <div class="geodir-category-location fl-wrap"><a href="#"><i
+                                                class="fas fa-map-marker-alt"></i> 34-42 Montgomery St , NY, USA</a>
+                                    </div>
+                                    <div class="widget-posts-descr-price"><span>Price: </span> $ 50.000</div>
+                                    <div class="clear-wishlist"><i class="fal fa-trash-alt"></i></div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="widget-posts-img"><a href="listing-single.html"><img
+                                            src="{% static 'images/all/small/3.jpg' %}" alt=""></a>
+                                </div>
+                                <div class="widget-posts-descr">
+                                    <h4><a href="listing-single.html">Apartment to Rent</a></h4>
+                                    <div class="geodir-category-location fl-wrap"><a href="#"><i
+                                                class="fas fa-map-marker-alt"></i>75 Prince St, NY, USA</a></div>
+                                    <div class="widget-posts-descr-price"><span>Price: </span> $100 / per night</div>
+                                    <div class="clear-wishlist"><i class="fal fa-trash-alt"></i></div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- widget-posts end-->
+                </div>
+                <!-- header-modal-container end-->
+                <div class="header-modal-top fl-wrap">
+                    <div class="clear_wishlist color-bg"><i class="fal fa-trash-alt"></i> Clear all</div>
+                </div>
+            </div>
+            <!--tab end -->
+            <!--tab -->
+            <div class="tab">
+                <div id="tab-compare" class="tab-content">
+                    <!-- header-modal-container-->
+                    <div class="header-modal-container scrollbar-inner fl-wrap" data-simplebar="">
+                        <!--widget-posts-->
+                        <div class="widget-posts  fl-wrap">
+                            <ul class="no-list-style">
+                                <li>
+                                    <div class="widget-posts-img"><a href="listing-single.html"><img
+                                                src="{% static 'images/all/small/4.jpg' %}" alt=""></a>
+                                    </div>
+                                    <div class="widget-posts-descr">
+                                        <h4><a href="listing-single.html">Gorgeous house for sale</a></h4>
+                                        <div class="geodir-category-location fl-wrap"><a href="#"><i
+                                                    class="fas fa-map-marker-alt"></i> 70 Bright St New York, USA </a>
+                                        </div>
+                                        <div class="widget-posts-descr-price"><span>Price: </span> $ 52.100</div>
+                                        <div class="clear-wishlist"><i class="fal fa-trash-alt"></i></div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="widget-posts-img"><a href="listing-single.html"><img
+                                                src="{% static 'images/all/small/5.jpg' %}" alt=""></a>
+                                    </div>
+                                    <div class="widget-posts-descr">
+                                        <h4><a href="listing-single.html">Family Apartments</a></h4>
+                                        <div class="geodir-category-location fl-wrap"><a href="#"><i
+                                                    class="fas fa-map-marker-alt"></i> W 85th St, New York, USA </a>
+                                        </div>
+                                        <div class="widget-posts-descr-price"><span>Price: </span> $ 72.400</div>
+                                        <div class="clear-wishlist"><i class="fal fa-trash-alt"></i></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <!-- widget-posts end-->
+                    </div>
+                    <!-- header-modal-container end-->
+                    <div class="header-modal-top fl-wrap">
+                        <a class="clear_wishlist color-bg" href="compare.html"><i class="fal fa-random"></i> Compare</a>
+                    </div>
+                </div>
+            </div>
+            <!--tab end -->
+        </div>
+        <!--tabs end -->
+    </div>
+</div>
+<!--wishlist-wrap end -->
+<!--header-opt-modal-->
+<div class="header-opt-modal novis_header-mod">
+    <div class="header-opt-modal-container hopmc_init">
+        <div class="header-opt-modal-item lang-item fl-wrap">
+            <h4>Language: <span>EN</span></h4>
+            <div class="header-opt-modal-list fl-wrap">
+                <ul>
+                    <li><a href="#" class="current-lan" data-lantext="EN">English</a></li>
+                    <li><a href="#" data-lantext="FR">Franais</a></li>
+                    <li><a href="#" data-lantext="ES">Espaol</a></li>
+                    <li><a href="#" data-lantext="DE">Deutsch</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="header-opt-modal-item currency-item fl-wrap">
+            <h4>Currency: <span>USD</span></h4>
+            <div class="header-opt-modal-list fl-wrap">
+                <ul>
+                    <li><a href="#" class="current-lan" data-lantext="USD">USD</a></li>
+                    <li><a href="#" data-lantext="EUR">EUR</a></li>
+                    <li><a href="#" data-lantext="GBP">GBP</a></li>
+                    <li><a href="#" data-lantext="RUR">RUR</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!--header-opt-modal end -->
+</header>
+<!-- header end  -->
+<!-- wrapper  -->
+<div id="wrapper">
+    <!-- dashbard-menu-wrap -->
+    <div class="dashbard-menu-overlay"></div>
+    <div class="dashbard-menu-wrap">
+        <div class="dashbard-menu-close"><i class="fal fa-times"></i></div>
+        <div class="dashbard-menu-container">
+            <!-- user-profile-menu-->
+            <div class="user-profile-menu">
+                <h3>Main</h3>
+                <ul class="no-list-style">
+                    <li><a href="dashboard.html"><i class="fal fa-chart-line"></i>Dashboard</a></li>
+                    <li><a href="dashboard-myprofile.html"><i class="fal fa-user-edit"></i> Edit profile</a></li>
+                    <li><a href="dashboard-messages.html"><i class="fal fa-envelope"></i> Messages <span>3</span></a>
+                    </li>
+                    <li><a href="dashboard-agents.html"><i class="fal fa-users"></i> Agents List</a></li>
+                    <li>
+                        <a href="#" class="submenu-link"><i class="fal fa-plus"></i>Submenu</a>
+                        <ul class="no-list-style">
+                            <li><a href="#"><i class="fal fa-th-list"></i> Submenu 2 </a></li>
+                            <li><a href="#"> <i class="fal fa-calendar-check"></i> Submenu 2</a></li>
+                            <li><a href="#"><i class="fal fa-comments-alt"></i>Submenu 2</a></li>
+                            <li><a href="#"><i class="fal fa-file-plus"></i> Submenu 2</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- user-profile-menu end-->
+            <!-- user-profile-menu-->
+            <div class="user-profile-menu">
+                <h3>Listings</h3>
+                <ul class="no-list-style">
+                    <li><a href="dashboard-listing-table.html"><i class="fal fa-th-list"></i> My listigs </a></li>
+                    <li><a href="dashboard-bookings.html"> <i class="fal fa-calendar-check"></i> Bookings
+                            <span>3</span></a></li>
+                    <li><a href="dashboard-review.html"><i class="fal fa-comments-alt"></i> Reviews <span>2</span> </a>
+                    </li>
+                    <li><a href="dashboard-add-listing.html" class="user-profile-act"><i class="fal fa-file-plus"></i>
+                            Add New</a></li>
+                </ul>
+            </div>
+            <!-- user-profile-menu end-->
+        </div>
+        <div class="dashbard-menu-footer"> © Homeradar 2022 . All rights reserved.</div>
+    </div>
+    <!-- dashbard-menu-wrap end  -->
+    <!-- content -->
+    <div class="dashboard-content">
+        <div class="dashboard-menu-btn color-bg"><span><i class="fas fa-bars"></i></span>Dasboard Menu</div>
+        <div class="container dasboard-container">
+            <!-- dashboard-title -->
+            <div class="dashboard-title fl-wrap">
+                <div class="dashboard-title-item"><span>Add Listing</span></div>
+                <div class="dashbard-menu-header">
+                    <div class="dashbard-menu-avatar fl-wrap">
+                        <img src="{% static 'images/avatar/5.jpg' %}" alt="">
+                        <h4>Welcome, <span>{{ user.first_name|default:user.username }}</span></h4>
+                    </div>
+                    <a href="{% url 'logout' %}" class="log-out-btn tolt" data-microtip-position="bottom"
+                        data-tooltip="Log Out"><i class="far fa-power-off"></i></a>
+                </div>
+                <!--Tariff Plan menu-->
+                <div class="tfp-det-container">
+                    <div class="tfp-btn"><span>Your Tariff Plan : </span> <strong>Extended</strong></div>
+                    <div class="tfp-det">
+                        <p>You Are on <a href="#">Extended</a> . Use link bellow to view details or upgrade. </p>
+                        <a href="#" class="tfp-det-btn color-bg">Details</a>
+                    </div>
+                </div>
+                <!--Tariff Plan menu end-->
+            </div>
+            <!-- dashboard-title end -->
+
+            <!-- Error Messages -->
+            {% if error %}
+            <div class="alert alert-danger" style="margin-bottom: 20px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="dasboard-wrapper fl-wrap no-pag">
+                <div class="dasboard-scrollnav-wrap scroll-to-fixed-fixed scroll-init2 fl-wrap">
+                    <ul>
+                        <li><a href="#sec1" class="act-scrlink">Info</a></li>
+                        <li><a href="#sec2">Location</a></li>
+                        <li><a href="#sec3">Media</a></li>
+                        <li><a href="#sec4">Details</a></li>
+                        <li><a href="#sec5">Rooms</a></li>
+                        <li><a href="#sec6">Plans</a></li>
+                        <li><a href="#sec7">Widgets</a></li>
+                    </ul>
+                    <div class="progress-indicator">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 34 34">
+                            <circle cx="16" cy="16" r="15.9155" class="progress-bar__background"></circle>
+                            <circle cx="16" cy="16" r="15.9155" class="progress-bar__progress 
+                                        js-progress-bar"></circle>
+                        </svg>
+                    </div>
+                </div>
+                <!-- dasboard-widget-title -->
+                <div class="dasboard-widget-title fl-wrap" id="sec1">
+                    <h5><i class="fas fa-info"></i>Basic Informations</h5>
+                </div>
+                <!-- dasboard-widget-title end -->
+
+                <form method="post" action="{% url 'create_listing' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form">
+                            <div class="row">
+                                <div class="col-sm-4">
+                                    <label>Listing Title <span class="dec-icon"><i
+                                                class="far fa-briefcase"></i></span></label>
+                                    <input type="text" placeholder="Name of your property" value="" name="listing_title"
+                                        required>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Type <span class="dec-icon"><i class="far fa-tag"></i></span></label>
+                                    <div class="listsearch-input-item">
+                                        <select data-placeholder="Select Type" class="chosen-select no-search-select"
+                                            name="listing_type" required>
+                                            <option value="" selected hidden>Select Type</option>
+                                            <option value="rent">Rent</option>
+                                            <option value="sale">Sale</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Listing Price <span class="dec-icon"><i
+                                                class="far fa-money-bill-wave"></i></span></label>
+                                    <input type="number" placeholder="Listing Price" value="" name="price" min="0"
+                                        required>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Category <span class="dec-icon"><i class="far fa-home"></i></span></label>
+
+                                    <div class="listsearch-input-item">
+                                        <select data-placeholder="Select Category"
+                                            class="chosen-select no-search-select" name="category" required>
+
+                                            <option value="" disabled selected hidden>Select Category</option>
+
+                                            <option value="apartment">Apartment</option>
+                                            <option value="basement">Basement</option>
+                                            <option value="roof">Roof</option>
+                                            <option value="duplex">Duplex</option>
+                                            <option value="triplex">Triplex</option>
+                                            <option value="penthouse">Penthouse</option>
+                                            <option value="floor">Floor</option>
+                                            <option value="building">Building</option>
+                                            <option value="tower">Tower</option>
+                                            <option value="villa">Villa</option>
+                                            <option value="ivilla">iVilla</option>
+                                            <option value="townhouse">Townhouse</option>
+                                            <option value="twin_house">Twin house</option>
+                                            <option value="palace">Palace</option>
+                                            <option value="hotel_room">Hotel room</option>
+                                            <option value="bungalow">Bungalow</option>
+                                            <option value="cabin">Cabin</option>
+                                            <option value="chalet">Chalet</option>
+                                            <option value="compound">Compound</option>
+                                            <option value="residential_land">Residential land</option>
+                                            <option value="village">Village</option>
+                                            <option value="complex">Complex</option>
+                                            <option value="hotel">Hotel</option>
+                                            <option value="others">Others</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-8">
+                                    <label>Keywords <span class="dec-icon"><i class="far fa-key"></i></span></label>
+                                    <input type="text" placeholder="Maximum 15, should be separated by spaces" value=""
+                                        name="keywords" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec2">
+                        <h5><i class="fas fa-street-view"></i>Location / Contacts</h5>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>Address <span class="dec-icon"><i
+                                                class="far fa-map-marker"></i></span></label>
+                                    <input id="address" type="text" placeholder="Address of your property" value=""
+                                        name="address" required>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Longitude (Drag marker on the map) <span class="dec-icon"><i
+                                                class="far fa-long-arrow-alt-right"></i></span></label>
+                                    <input type="text" id="long" placeholder="Map Longitude" value="" name="longitude"
+                                        required>
+                                </div>
+                                <div class="col-sm-4">
+                                    <label>Latitude (Drag marker on the map) <span class="dec-icon"><i
+                                                class="far fa-long-arrow-alt-down"></i></span></label>
+                                    <input type="text" id="lat" placeholder="Map Latitude" value="" name="latitude"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="clearfix"></div>
+
+                            <!-- Map container -->
+                            <div class="map-container" style="margin-top:20px;">
+                                <div id="singleMap" style="height: 400px; width: 100%; border-radius:5px;"></div>
+                            </div>
+
+                            <div class="clearfix"></div>
+
+                            <div class="row" style="margin-top:20px;" hidden>
+                                <div class="col-sm-6">
+                                    <label>City</label>
+                                    <div class="listsearch-input-item">
+                                        <select id="citySelect" data-placeholder="Select City"
+                                            class="chosen-select no-search-select" name="city">
+                                            <option disabled selected hidden value="temp">Select nearest city</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec3">
+                        <h5><i class="fas fa-image"></i>Header Media</h5>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form">
+                            <div class="add-list-media-header">
+                                <label class="radio inline">
+                                    <input type="radio" name="header_media_type" value="carousel" checked>
+                                    <span>Carousel</span>
+                                </label>
+                            </div>
+                            <div class="add-list-media-header">
+                                <label class="radio inline">
+                                    <input type="radio" name="header_media_type" value="slider">
+                                    <span>Slider</span>
+                                </label>
+                            </div>
+                            <div class="add-list-media-header">
+                                <label class="radio inline">
+                                    <input type="radio" name="header_media_type" value="background_image">
+                                    <span>Background Image</span>
+                                </label>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="listsearch-input-item fl-wrap">
+                                <div class="fuzone">
+                                    <div class="fu-text">
+                                        <span><i class="far fa-cloud-upload-alt"></i> Click here or drop files to
+                                            upload</span>
+                                        <div class="photoUpload-files fl-wrap"></div>
+                                    </div>
+                                    <input type="file" class="upload" name="header_images" multiple accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec4">
+                        <h5><i class="fas fa-list"></i>Listing Details</h5>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label>Area <span class="dec-icon"><i
+                                                        class="far fa-sort-size-down-alt"></i></span></label>
+                                            <input type="number" placeholder="House Area (sq ft)" name="area" min="0">
+                                            <label>Accommodation <span class="dec-icon"><i
+                                                        class="far fa-users"></i></span></label>
+                                            <input type="number" placeholder="Listing Accommodation" name="accomodation"
+                                                min="0">
+                                            <label>Yard Size <span class="dec-icon"><i
+                                                        class="far fa-trees"></i></span></label>
+                                            <input type="number" placeholder="Yard size (sq ft)" name="yard_size"
+                                                min="0">
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label>Bedrooms <span class="dec-icon"><i
+                                                        class="far fa-bed"></i></span></label>
+                                            <input type="number" placeholder="House Bedrooms" name="bedrooms" min="0">
+                                            <label>Bathrooms <span class="dec-icon"><i
+                                                        class="far fa-bath"></i></span></label>
+                                            <input type="number" placeholder="House Bathrooms" name="bathrooms" min="0">
+                                            <label>Garage <span class="dec-icon"><i
+                                                        class="far fa-warehouse"></i></span></label>
+                                            <input type="number" placeholder="Number of cars" name="garage" min="0">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label>Details Text</label>
+                                    <div class="listsearch-input-item">
+                                        <textarea cols="40" rows="3" style="height: 235px" name="details"
+                                            placeholder="Enter property details" spellcheck="true"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <label>Amenities:</label>
+                            <div class="add-list-tags fl-wrap">
+                                <!-- Checkboxes -->
+                                <ul class="fl-wrap filter-tags no-list-style ds-tg">
+                                    <li>
+                                        <input id="check-aaa5" type="checkbox" name="Listing_amenitie" value="wifi">
+                                        <label for="check-aaa5">Wi Fi</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-bb5" type="checkbox" name="Listing_amenitie" value="pool">
+                                        <label for="check-bb5">Pool</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-dd5" type="checkbox" name="Listing_amenitie" value="security">
+                                        <label for="check-dd5">Security</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-cc5" type="checkbox" name="Listing_amenitie" value="laundry">
+                                        <label for="check-cc5">Laundry Room</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-ff5" type="checkbox" name="Listing_amenitie" value="kitchen">
+                                        <label for="check-ff5">Equipped Kitchen</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-c4" type="checkbox" name="Listing_amenitie" value="ac">
+                                        <label for="check-c4">Air Conditioning</label>
+                                    </li>
+                                    <li>
+                                        <input id="check-c18" type="checkbox" name="Listing_amenitie" value="parking">
+                                        <label for="check-c18">Parking</label>
+                                    </li>
+                                </ul>
+                                <!-- Checkboxes end -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec5">
+                        <h5><i class="fas fa-home-lg-alt"></i>Rooms</h5>
+                        <div class="onoffswitch">
+                            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch5"
+                                checked>
+                            <label class="onoffswitch-label" for="myonoffswitch5">
+                                <span class="onoffswitch-inner"></span>
+                                <span class="onoffswitch-switch"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form add_room-item-wrap">
+                            <div class="add_room-container fl-wrap">
+                                <!-- Initial Room Template -->
+                                <div class="add_room-item fl-wrap" data-index="0">
+                                    <span class="remove-rp tolt" data-microtip-position="left"
+                                        data-tooltip="Remove Room"><i class="fal fa-times-circle"></i></span>
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label>Room Title:</label>
+                                            <input type="text" name="room_title[0]" placeholder="Standard Family Room"
+                                                required>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label>Additional Room:</label>
+                                            <input type="text" name="additional_room[0]" placeholder="Example: Sauna">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label>Room Details</label>
+                                            <textarea name="room_details[0]"
+                                                placeholder="Enter room details"></textarea>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label>Room Images</label>
+                                            <div class="listsearch-input-item fl-wrap">
+                                                <div class="fuzone">
+                                                    <div class="fu-text">
+                                                        <span><i class="far fa-cloud-upload-alt"></i> Click here or drop
+                                                            files to upload</span>
+                                                        <div class="photoUpload-files fl-wrap"></div>
+                                                    </div>
+                                                    <input type="file" name="room_images_0[]" multiple accept="image/*">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <label>Amenities:</label>
+                                    <ul class="fl-wrap filter-tags no-list-style ds-tg">
+                                        <li><input type="checkbox" name="room_amenities_0[]" value="ac"><label>Air
+                                                Conditioner</label></li>
+                                        <li><input type="checkbox" name="room_amenities_0[]" value="tv"><label>TV
+                                                Inside</label></li>
+                                        <li><input type="checkbox" name="room_amenities_0[]" value="bath"><label>Ceramic
+                                                Bath</label></li>
+                                        <li><input type="checkbox" name="room_amenities_0[]"
+                                                value="microwave"><label>Microwave</label></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <a href="#" class="add-room-item">Add New <i class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec6">
+                        <h5><i class="fas fa-ruler-combined"></i>House Plans</h5>
+                        <div class="onoffswitch">
+                            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox" id="myonoffswitch22">
+                            <label class="onoffswitch-label" for="myonoffswitch22">
+                                <span class="onoffswitch-inner"></span>
+                                <span class="onoffswitch-switch"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form add_plan-item-wrap">
+                            <div class="add_plan-container fl-wrap">
+                                <!-- Initial Plan Template -->
+                                <div class="add_plan-item fl-wrap" data-index="0">
+                                    <span class="remove-rp tolt" data-microtip-position="left" data-tooltip="Remove"><i
+                                            class="fal fa-times-circle"></i></span>
+
+                                    <div class="row">
+                                        <div class="col-sm-7">
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <label>Plan Title:</label>
+                                                    <input type="text" name="plan_title[0]"
+                                                        placeholder="First Floor Plan" required>
+                                                </div>
+                                                <div class="col-sm-6">
+                                                    <label>Plan Optional Info:</label>
+                                                    <input type="text" name="plan_optional[0]"
+                                                        placeholder="Example: 286 sq ft">
+                                                </div>
+                                            </div>
+
+                                            <label>Plan Details</label>
+                                            <div class="listsearch-input-item">
+                                                <textarea name="plan_details[0]" placeholder="Enter plan details"
+                                                    style="height: 85px;"></textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-5">
+                                            <label>Upload Images</label>
+                                            <div class="listsearch-input-item fl-wrap">
+                                                <div class="fuzone">
+                                                    <div class="fu-text">
+                                                        <span><i class="far fa-cloud-upload-alt"></i> Click here or drop
+                                                            files to upload</span>
+                                                        <div class="photoUpload-files fl-wrap"></div>
+                                                    </div>
+                                                    <input type="file" name="plan_images_0[]" multiple accept="image/*">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#" class="add-plan-item">Add New <i class="fal fa-plus"></i></a>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <!-- dasboard-widget-title -->
+                    <div class="dasboard-widget-title dwb-mar fl-wrap" id="sec7">
+                        <h5><i class="fas fa-sliders-h"></i>Content Widgets</h5>
+                    </div>
+                    <!-- dasboard-widget-title end -->
+                    <!-- dasboard-widget-box  -->
+                    <div class="dasboard-widget-box fl-wrap">
+                        <div class="custom-form">
+                            <div class="row">
+                                <!-- content-widget-switcher -->
+                                <div class="col-md-4">
+                                    <div class="content-widget-switcher fl-wrap">
+                                        <span class="content-widget-switcher-title">Video Presentation</span>
+                                        <div class="onoffswitch">
+                                            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox"
+                                                id="myonoffswitchmc" checked>
+                                            <label class="onoffswitch-label" for="myonoffswitchmc">
+                                                <span class="onoffswitch-inner"></span>
+                                                <span class="onoffswitch-switch"></span>
+                                            </label>
+                                        </div>
+                                        <div class="content-widget-switcher-item fl-wrap">
+                                            <label>Video Youtube: <span class="dec-icon"><i
+                                                        class="fab fa-youtube"></i></span></label>
+                                            <input type="url" placeholder="YouTube URL" name="video_youtube" value="">
+                                            <label>Video Vimeo: <span class="dec-icon"><i
+                                                        class="fab fa-vimeo-v"></i></span></label>
+                                            <input type="url" placeholder="Vimeo URL" name="video_vimeo" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- content-widget-switcher end-->
+                                <!-- content-widget-switcher -->
+                                <div class="col-md-4">
+                                    <div class="content-widget-switcher fl-wrap">
+                                        <span class="content-widget-switcher-title">Property Documents</span>
+                                        <div class="onoffswitch">
+                                            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox"
+                                                id="myonoffswitchmc523" checked>
+                                            <label class="onoffswitch-label" for="myonoffswitchmc523">
+                                                <span class="onoffswitch-inner"></span>
+                                                <span class="onoffswitch-switch"></span>
+                                            </label>
+                                        </div>
+                                        <div class="content-widget-switcher-item fl-wrap">
+                                            <div class="fuzone">
+                                                <div class="fu-text">
+                                                    <span><i class="far fa-cloud-upload-alt"></i> Click here or drop
+                                                        files to upload</span>
+                                                    <div class="photoUpload-files fl-wrap"></div>
+                                                </div>
+                                                <input type="file" class="upload" multiple name="property_documents[]"
+                                                    accept=".pdf,.doc,.docx,.xls,.xlsx">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- content-widget-switcher end-->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- dasboard-widget-box end-->
+
+                    <button type="submit" class="btn color-bg float-btn">Submit Listing</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="limit-box fl-wrap"></div>
+
+
+    <div id="singleMap" style="height: 400px;"></div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Default coordinates
+            const defaultLat = 30.039972;
+            const defaultLng = 30.980758;
+
+            const latInput = document.getElementById('lat');
+            const lngInput = document.getElementById('long');
+            const addressInp = document.getElementById('address');
+            const citySelect = document.getElementById('citySelect');
+
+            // Initialize map
+            const map = L.map('singleMap').setView([defaultLat, defaultLng], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+
+            const marker = L.marker([defaultLat, defaultLng], {
+                draggable: true
+            }).addTo(map);
+
+            // Init input values
+            latInput.value = defaultLat.toFixed(6);
+            lngInput.value = defaultLng.toFixed(6);
+
+            // Marker drag updates
+            marker.on('dragend', () => {
+                const pos = marker.getLatLng();
+                updateInputs(pos.lat, pos.lng);
+                updateAddressAndCities(pos.lat, pos.lng);
+            });
+
+            // Manual input change
+            latInput.addEventListener('change', updateMarker);
+            lngInput.addEventListener('change', updateMarker);
+
+            function updateMarker() {
+                const lat = parseFloat(latInput.value) || defaultLat;
+                const lng = parseFloat(lngInput.value) || defaultLng;
+
+                marker.setLatLng([lat, lng]);
+                map.setView([lat, lng], map.getZoom());
+
+                updateAddressAndCities(lat, lng);
+            }
+
+            function updateInputs(lat, lng) {
+                latInput.value = lat.toFixed(6);
+                lngInput.value = lng.toFixed(6);
+            }
+
+            // Reverse geocode via backend
+            async function updateAddressAndCities(lat, lng) {
+
+                const url = `/api/reverse-geocode/?lat=${lat}&lng=${lng}`;
+
+                try {
+                    const res = await fetch(url);
+
+                    if (!res.ok) {
+                        console.error("Reverse geocode failed:", res.status);
+                        addressInp.value = "";
+                        citySelect.innerHTML = '<option>Error fetching location</option>';
+                        return;
+                    }
+
+                    const data = await res.json();
+                    console.log("Geocode data:", data);
+
+                    // Address field
+                    addressInp.value = data.display_name || "";
+
+                    // City candidates
+                    const addr = data.address || {};
+                    let cities = [];
+
+                    if (addr.city) cities.push(addr.city);
+                    if (addr.town) cities.push(addr.town);
+                    if (addr.village) cities.push(addr.village);
+                    if (addr.suburb) cities.push(addr.suburb);
+                    if (addr.county) cities.push(addr.county);
+                    if (addr.state) cities.push(addr.state);
+
+                    cities = [...new Set(cities)].slice(0, 5);
+
+                    // Build dropdown
+                    citySelect.innerHTML = "";
+
+                    if (cities.length === 0) {
+                        const opt = document.createElement("option");
+                        opt.value = "";
+                        opt.textContent = "No nearby city found";
+                        citySelect.appendChild(opt);
+                        return;
+                    }
+
+                    const placeholder = document.createElement("option");
+                    placeholder.textContent = "Select nearest city";
+                    placeholder.disabled = true;
+                    placeholder.selected = true;
+                    placeholder.hidden = true;
+                    citySelect.appendChild(placeholder);
+
+                    cities.forEach(city => {
+                        const opt = document.createElement("option");
+                        opt.value = city;
+                        opt.textContent = city;
+                        citySelect.appendChild(opt);
+                    });
+
+                } catch (err) {
+                    console.error("Geocode exception:", err);
+                    addressInp.value = "";
+                    citySelect.innerHTML = '<option>Geocode error</option>';
+                }
+            }
+
+            // Initial fetch
+            updateAddressAndCities(defaultLat, defaultLng);
+
+        });
+    </script>
+
+    {% endblock content %}

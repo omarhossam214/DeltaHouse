@@ -1,0 +1,271 @@
+{%extends 'signinbase.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+<!-- dashbard-menu-wrap end  -->
+<!-- content -->
+<div class=" ">
+    <div class="dashboard-menu-btn color-bg"><span><i class="fas fa-bars"></i></span>Dasboard Menu</div>
+    <div class="container dasboard-container">
+        <!-- dashboard-title -->
+        <div class="dashboard-title fl-wrap">
+            <div class="dashboard-title-item"><span>Edit Profile</span></div>
+            <div class="dashbard-menu-header">
+                <div class="dashbard-menu-avatar fl-wrap">
+                    <img src="{% static 'images/avatar/5.jpg' %}" alt="">
+                    <h4>Welcome, <span>{{ user.first_name|default:user.username }}</span></h4>
+                </div>
+                <a href="{% url 'logout' %}" class="log-out-btn   tolt" data-microtip-position="bottom"
+                    data-tooltip="Log Out"><i class="far fa-power-off"></i></a>
+            </div>
+            <!--Tariff Plan menu-->
+            <div class="tfp-det-container">
+                <div class="tfp-btn"><span>Your Tariff Plan : </span> <strong>Extended</strong></div>
+                <div class="tfp-det">
+                    <p>You Are on <a href="#">Extended</a> . Use link bellow to view details or upgrade. </p>
+                    <a href="#" class="tfp-det-btn color-bg">Details</a>
+                </div>
+            </div>
+            <!--Tariff Plan menu end-->
+        </div>
+        <!-- dashboard-title end -->
+        <!-- dasboard-wrapper-->
+        <div class="dasboard-wrapper fl-wrap no-pag">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="dasboard-widget-title fl-wrap">
+                        <h5><i class="fas fa-user-circle"></i>Change Avatar</h5>
+                    </div>
+                    <form method="POST" action="{% url 'update_profile_images' %}" enctype="multipart/form-data">
+
+                        {% csrf_token %}
+
+                        <div class="dasboard-widget-box nopad-dash-widget-box fl-wrap">
+
+                            <!-- ================= PROFILE PHOTO ================= -->
+                            <div class="edit-profile-photo">
+
+                                {% if user.profile.profile_photo %}
+                                <img src="{{ user.profile.profile_photo.url }}" class="respimg" alt="Profile Photo">
+                                {% else %}
+                                <img src="{% static 'images/avatar/default-avatar.jpg' %}" class="respimg">
+                                {% endif %}
+
+                                <div class="change-photo-btn">
+                                    <div class="photoUpload">
+                                        <span>Upload New Photo</span>
+                                        <input type="file" name="profile_photo" class="upload" accept="image/*"
+                                            onchange="this.form.submit()">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ================= COVER PHOTO ================= -->
+                            <div class="bg-wrap bg-parallax-wrap-gradien">
+                                {% if user.profile.cover_photo %}
+                                <div class="bg" style="background-image:url('{{ user.profile.cover_photo.url }}')">
+                                </div>
+                                {% else %}
+                                <div class="bg" data-bg="{% static 'images/bg/3.jpg' %}"></div>
+                                {% endif %}
+                            </div>
+
+                            <div class="change-photo-btn cpb-2">
+                                <div class="photoUpload color-bg">
+                                    <span><i class="far fa-camera"></i> Change Cover</span>
+                                    <input type="file" name="cover_photo" class="upload" accept="image/*"
+                                        onchange="this.form.submit()">
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    {% if messages %}
+                    {% for message in messages %}
+                    {% if "Profile" in message|stringformat:"s" %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                    <div class="dasboard-widget-title fl-wrap">
+                        <h5><i class="fas fa-key"></i>Personal Info</h5>
+                    </div>
+                    <form method="post" action="{% url 'update_profile' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="dasboard-widget-box fl-wrap">
+                            <div class="custom-form">
+                                <!-- Names -->
+                                <label>First Name * <span class="dec-icon"><i class="far fa-user"></i></span></label>
+                                <input type="text" name="first_name" placeholder="Alica" value="{{ user.first_name }}"
+                                    required />
+
+                                <label>Last Name * <span class="dec-icon"><i class="fas fa-user"></i></span></label>
+                                <input type="text" name="last_name" placeholder="Noory" value="{{ user.last_name }}"
+                                    required />
+
+                                <!-- Contact -->
+                                <label>Email Address * <span class="dec-icon"><i
+                                            class="far fa-envelope"></i></span></label>
+                                <input type="email" name="email" placeholder="AlicaNoory@domain.com"
+                                    value="{{ user.email }}" required />
+
+                                <label>Phone * <span class="dec-icon"><i class="far fa-phone"></i></span></label>
+                                <input type="text" name="phone" placeholder="+7(123)987654"
+                                    value="{{ user.profile.phone }}" required />
+
+                                <label>Address <span class="dec-icon"><i class="fas fa-map-marker"></i></span></label>
+                                <input type="text" name="address" placeholder="USA 27TH Brooklyn NY"
+                                    value="{{ user.profile.address }}" />
+
+                                <label>Website <span class="dec-icon"><i class="far fa-globe"></i></span></label>
+                                <input type="text" name="website" placeholder="example.com"
+                                    value="{{ user.profile.website }}" />
+
+                                <!-- Agency / Company -->
+                                <label>Agency / Company <span class="dec-icon"><i
+                                            class="far fa-building"></i></span></label>
+                                <input type="text" name="agency" placeholder="Mavers RealEstate Agency"
+                                    value="{{ user.profile.agency }}" />
+
+                                <label>Agency / Company Address <span class="dec-icon"><i
+                                            class="far fa-map-marker-alt"></i></span></label>
+                                <input type="text" name="agency_address" placeholder="Company Address"
+                                    value="{{ user.profile.agency_address }}" />
+
+                                <label>Job Title <span class="dec-icon"><i class="far fa-briefcase"></i></span></label>
+                                <input type="text" name="job_title" placeholder="Job Title"
+                                    value="{{ user.profile.job_title }}" />
+
+                                <label>Years of Experience <span class="dec-icon"><i
+                                            class="far fa-hourglass-half"></i></span></label>
+                                <input type="number" name="experience" placeholder="Years of Experience"
+                                    value="{{ user.profile.experience }}" />
+
+                                <!-- CV / Resume -->
+                                <label>Upload your CV / Resume <span class="dec-icon"><i class=""></i></span></label>
+
+                                <!-- Show current resume if exists -->
+                                {% if user.profile.resume %}
+                                <div class="current-file" style="margin-bottom: 10px;">
+                                    <p style="font-size: 14px; color: #666;">
+                                        <i class="fas fa-file-pdf" style="color: #e74c3c; margin-right: 5px;"></i>
+                                        Current file:
+                                        <a href="{{ user.profile.resume.url }}" target="_blank" style="color: #3498db;">
+                                            Download CV
+                                        </a>
+                                        <br>
+                                        <small>Upload a new file to replace the current one</small>
+                                    </p>
+                                </div>
+                                {% endif %}
+                                <input type="file" name="resume" accept=".pdf,.doc,.docx" />
+                                <small style="display: block; color: #666; margin-top: 5px; margin-bottom: 15px;">
+                                    Accepted formats: PDF, DOC, DOCX
+                                </small>
+
+                                <!-- Notes -->
+                                <label>Bio</label>
+                                <textarea name="notes" cols="40" rows="3" placeholder="About Me"
+                                    style="margin-bottom:20px;">{{ user.profile.notes }}</textarea>
+
+                                <button class="btn color-bg float-btn" type="submit">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="col-md-5">
+                    <div class="dasboard-widget-title dbt-mm fl-wrap">
+                        <h5><i class="fas fa-key"></i>Change Password</h5>
+                    </div>
+                    <div class="dasboard-widget-box fl-wrap">
+
+                        {% if messages %}
+                        <div class="alert-container">
+                            {% for message in messages %}
+                            {% if "password" in message|stringformat:"s" %}
+                            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <div class="custom-form">
+                            <form method="post" action="{% url 'change_password' %}" class="custom-form">
+                                {% csrf_token %}
+                                <div class="pass-input-wrap fl-wrap">
+                                    <label>Current Password<span class="dec-icon"><i
+                                                class="far fa-lock-open-alt"></i></span></label>
+                                    <input type="password" name="old_password" class="pass-input" placeholder=""
+                                        value="" required />
+                                    <span class="eye"><i class="far fa-eye" aria-hidden="true"></i> </span>
+                                </div>
+                                <div class="pass-input-wrap fl-wrap">
+                                    <label>New Password<span class="dec-icon"><i
+                                                class="far fa-lock-alt"></i></span></label>
+                                    <input type="password" name="new_password1" class="pass-input" placeholder=""
+                                        value="" required />
+                                    <span class="eye"><i class="far fa-eye" aria-hidden="true"></i> </span>
+                                </div>
+                                <div class="pass-input-wrap fl-wrap">
+                                    <label>Confirm New Password<span class="dec-icon"><i
+                                                class="far fa-shield-check"></i>
+                                        </span></label>
+                                    <input type="password" name="new_password2" class="pass-input" placeholder=""
+                                        value="" required />
+                                    <span class="eye"><i class="far fa-eye" aria-hidden="true"></i> </span>
+                                </div>
+                                <button class="btn    color-bg  float-btn">Save Changes</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="dasboard-widget-title fl-wrap" style="margin-top: 30px;">
+                        <h5><i class="fas fa-share-alt"></i>Your Socials</h5>
+                    </div>
+                    <form method="POST" action="{% url 'update_social_links' %}">
+                        {% csrf_token %}
+                        <div class="dasboard-widget-box fl-wrap">
+                            {% if messages %}
+                            <div class="alert-container">
+                                {% for message in messages %}
+                                {% if "Social" in message|stringformat:"s" %}
+                                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                            <div class="custom-form">
+                                <label>LinkedIn <span class="dec-icon"><i class="fab fa-linkedin"></i></span></label>
+                                <input name="linkedin" type="text" placeholder="https://www.linkedin.com/"
+                                    value="{{ user.profile.LinkedIn }}" />
+
+                                <label>YouTube <span class="dec-icon"><i class="fab fa-youtube"></i></span></label>
+                                <input name="youtube" type="text" placeholder="https://www.youtube.com/"
+                                    value="{{ user.profile.YouTube }}" />
+
+                                <label>TikTok <span class="dec-icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            fill="currentColor" viewBox="0 0 448 512">
+                                            <path
+                                                d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z" />
+                                        </svg>
+                                    </span></label>
+                                <input name="tiktok" type="text" placeholder="https://www.tiktok.com/"
+                                    value="{{ user.profile.TikTok }}" />
+
+                                <button class="btn color-bg float-btn">Save Changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- dasboard-wrapper end -->
+    </div>
+    <!-- dashboard-footer -->
+
+    {% endblock content %}

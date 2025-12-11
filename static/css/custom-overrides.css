@@ -1,0 +1,82 @@
+/* ===============================
+   CUSTOM OVERRIDES
+   =============================== */
+
+/*------------------------------
+   NICE-SELECT DROPDOWN FIXES
+------------------------------*/
+.nice-select {
+    background: rgb(245, 247, 251) !important;
+    color: rgb(125, 147, 178) !important;
+    border: 1px solid rgb(229, 231, 242) !important;
+    width: 100% !important;
+    font-family: 'Jost', sans-serif !important;
+}
+
+/* dropdown list appearance */
+.nice-select .list {
+    background-color: #fff !important;
+    box-shadow: 0 0 0 1px rgba(68, 68, 68, 0.11) !important;
+    border-radius: 5px !important;
+    max-height: 260px !important;
+    overflow-y: auto !important;
+    z-index: 9999 !important;
+}
+
+/* list items */
+.nice-select .list li {
+    padding: 8px 16px !important;
+    color: #222 !important;
+    display: block;
+    white-space: nowrap;
+}
+
+/* hover & selected */
+.nice-select .list li.selected,
+.nice-select .list li:hover {
+    background: #f5f7fa !important;
+    color: #000 !important;
+}
+
+/* prevent clipping */
+.listsearch-input-item,
+.custom-form,
+.col-sm-4,
+.row,
+.container,
+.fl-wrap {
+    overflow: visible !important;
+}
+
+/* Small scrollbar styling */
+.nice-select .list::-webkit-scrollbar {
+    width: 8px;
+}
+.nice-select .list::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+}
+
+/*------------------------------
+   PLACEHOLDER & ICON FIXES
+------------------------------*/
+
+/* Hide placeholder in the dropdown options */
+.listsearch-input-item .chosen-select option[disabled][selected] {
+    display: none;
+}
+
+/* Placeholder text color for select */
+.listsearch-input-item .chosen-select:invalid {
+    color: #999; /* light gray */
+}
+
+/* Padding so text doesn't overlap icon */
+.listsearch-input-item .chosen-select {
+    padding-left: 40px !important; /* adjust based on icon width */
+}
+
+/* Make the icon non-interactive */
+.dec-icon {
+    pointer-events: none;
+}
